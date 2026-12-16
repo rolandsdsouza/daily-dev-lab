@@ -1,11 +1,9 @@
 # Daily Dev Lab
 
-A collection of technical learning exercises covering Python, cybersecurity, Linux, networking, AI, Git and databases.
+A concise technical reference notebook for future study and revision.
 
-## Daily automation
+## Topics
 
-GitHub Actions generates a dated learning prompt in `journal/` every day at approximately 09:00 IST. Prompts are automatically generated and do not represent completed personal work.
+Python, Linux, networking, cybersecurity, machine learning, Git and databases.
 
-## Getting started
-
-Choose a prompt, implement or research the topic, and commit your own solution separately.
+Notes contain definitions, practical examples and useful commands. The initial seven-note curriculum is published on a daily schedule at approximately 9 AM IST. Scheduled notes are prepared study material, not a record of completed personal work.
