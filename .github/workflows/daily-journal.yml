@@ -1,0 +1,27 @@
+name: Automated developer journal
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add daily learning prompt
+        shell: bash
+        run: |
+          day=$(TZ=Asia/Kolkata date +%F)
+          mkdir -p journal
+          file="journal/$day.md"
+          if [ -f "$file" ]; then exit 0; fi
+          topics=("Python: implement and test a binary search" "Linux: explore file permissions in a local sandbox" "Networking: explain DNS resolution" "AI: compare precision and recall" "Security: explain password hashing and salting" "Git: practice resolving a merge conflict" "Databases: explain indexes and query plans")
+          index=$(( $(date -u +%s) / 86400 % 7 ))
+          printf '# Learning prompt — %s\n\n%s\n\nAutomatically generated prompt; not a record of completed work.\n' "$day" "${topics[$index]}" > "$file"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$file"
+          git commit -m "journal: automated learning prompt $day"
+          git push
