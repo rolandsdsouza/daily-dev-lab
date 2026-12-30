@@ -1,14 +1,36 @@
 # Daily Dev Lab
 
-A concise technical reference notebook for future study and revision.
+Short technical notes and runnable Python exercises for interview practice and revision.
 
-## Topics
+## Try it · Binary search
 
-Python, Linux, networking, cybersecurity, machine learning, Git and databases.
+Which index should a search return when a value appears three times? This implementation finds the **first match** in a sorted list.
 
-Notes contain definitions, practical examples and useful commands. Scheduled notes are prepared study material, not a record of completed personal work.
+[Exercise](journal/2026-12-16.md) · [Solution](binary_search.py) · [Tests](test_binary_search.py)
 
-## Quick links
+Run from the repository root with Python 3.8 or later. No packages to install.
 
-- [Python · Two Sum with a dictionary](notes/python/two-sum.md) — Find a pair in one pass and handle duplicate values.
-- [Security · Password hashing](notes/security/password-hashing.md) — Review password storage and salts.
+```sh
+python3 binary_search.py
+python3 -m unittest -v
+```
+
+```text
+Search for 4 in [2, 4, 4, 4, 9] -> 1
+Search for 7 in [2, 4, 4, 4, 9] -> None
+```
+
+## Study notes
+
+| Topic | Reference | Question to practise |
+| --- | --- | --- |
+| Python | [Lists and tuples](notes/python/python-lists-and-tuples.md) | Which collection can you change in place? |
+| Algorithms | [Two Sum](notes/python/two-sum.md) | Why check the dictionary before inserting a value? |
+| Linux | [File permissions](notes/linux/linux-file-permissions.md) | Who can read a file with mode `600`? |
+| Networking | [DNS resolution](notes/networking/dns-resolution.md) | How long can a resolver cache an answer? |
+| Security | [Password hashing](notes/security/password-hashing.md) | Why give each password a unique salt? |
+| Databases | [SQL indexes](notes/databases/sql-indexes.md) | What does faster lookup cost on writes? |
+| Machine learning | [Precision and recall](notes/ai/precision-and-recall.md) | Which metric drops when false positives increase? |
+| Git | [Branches](notes/git/git-branches.md) | What moves when you commit on a branch? |
+
+Scheduled notes are prepared study material. The [publisher](scripts/publish_note.py) covers the seven topics scheduled for 17–23 December 2026.
