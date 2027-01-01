@@ -2,6 +2,14 @@
 
 Short technical notes and runnable Python exercises for interview practice and revision.
 
+## Networking · IPv4 subnet membership
+
+Does `192.0.2.127` belong to `192.0.2.64/26`? Try predicting the result before running `python3 subnet.py`.
+
+A /26 leaves six bits for addresses, so each block contains 64 addresses. This block runs from .64 through .127 inclusive. The broadcast address .127 belongs to the block even though it is reserved for broadcast. The next block starts at .128.
+
+[Python solution](subnet.py) · [Boundary tests](test_subnet.py)
+
 ## Try it · Binary search
 
 Which index should a search return when a value appears three times? This implementation finds the **first match** in a sorted list.
